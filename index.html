@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TruthGuard AI | Fake News Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+
+<body>
+
+<!-- ======================================================
+     NAVIGATION
+====================================================== -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🛡️
+            </div>
+
+            <div>
+                <h2>TruthGuard AI</h2>
+                <span>Fake News Detection</span>
+            </div>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#how-it-works">How It Works</a>
+
+            <a href="#technologies">Technologies</a>
+
+            <a href="#about">About</a>
+
+        </div>
+
+
+        <button id="themeToggle"
+                class="theme-button">
+
+            🌙
+
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- ======================================================
+     HERO SECTION
+====================================================== -->
+
+<section id="home"
+         class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+
+            🤖 AI-Powered News Analysis
+
+        </div>
+
+
+        <h1>
+
+            Detect Fake News
+
+            <span>Using Artificial Intelligence</span>
+
+        </h1>
+
+
+        <p>
+
+            Analyze news articles using Machine Learning,
+            Natural Language Processing, and multiple
+            classification models.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     MAIN ANALYZER
+====================================================== -->
+
+<main class="main-container">
+
+
+    <section class="analyzer-card">
+
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label">
+                    NEWS ANALYZER
+                </span>
+
+                <h2>
+                    Analyze Your News Article
+                </h2>
+
+                <p>
+                    Paste the news article below and our
+                    Machine Learning models will analyze it.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="input-wrapper">
+
+            <textarea
+                id="newsInput"
+                placeholder="Paste or type your news article here..."
+                maxlength="10000"></textarea>
+
+
+            <div class="input-footer">
+
+                <span id="charCount">
+                    0 / 10,000 characters
+                </span>
+
+                <span id="statusText">
+                    Ready to analyze
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="button-group">
+
+            <button id="analyzeBtn"
+                    class="primary-button">
+
+                <span id="buttonIcon">
+                    🔍
+                </span>
+
+                <span id="buttonText">
+                    Analyze News
+                </span>
+
+            </button>
+
+
+            <button id="clearBtn"
+                    class="secondary-button">
+
+                🗑️ Clear
+
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ==================================================
+         LOADING
+    ================================================== -->
+
+    <div id="loading"
+         class="loading hidden">
+
+        <div class="spinner"></div>
+
+        <h3>
+            Analyzing News...
+        </h3>
+
+        <p>
+            Our AI models are processing your article.
+        </p>
+
+    </div>
+
+
+    <!-- ==================================================
+         RESULTS
+    ================================================== -->
+
+    <section id="resultsSection"
+             class="results-section hidden">
+
+
+        <div class="result-header">
+
+            <div>
+
+                <span class="section-label">
+                    ANALYSIS COMPLETE
+                </span>
+
+                <h2>
+                    Prediction Results
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- OVERALL RESULT -->
+
+        <div id="overallResult"
+             class="overall-result">
+
+
+            <div class="result-icon"
+                 id="resultIcon">
+
+                ⚠️
+
+            </div>
+
+
+            <div class="result-main">
+
+                <span>
+                    Overall Prediction
+                </span>
+
+                <h1 id="finalResult">
+                    FAKE NEWS
+                </h1>
+
+                <p id="resultDescription">
+                    Based on majority model voting.
+                </p>
+
+            </div>
+
+
+            <div class="agreement-box">
+
+                <span>
+                    Model Agreement
+                </span>
+
+                <strong id="agreementScore">
+                    100%
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- VOTING SUMMARY -->
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🤖
+                </div>
+
+                <div>
+
+                    <span>
+                        Models Used
+                    </span>
+
+                    <strong id="totalModels">
+                        4
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🔴
+                </div>
+
+                <div>
+
+                    <span>
+                        Fake Votes
+                    </span>
+
+                    <strong id="fakeVotes">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🟢
+                </div>
+
+                <div>
+
+                    <span>
+                        Real Votes
+                    </span>
+
+                    <strong id="realVotes">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📝
+                </div>
+
+                <div>
+
+                    <span>
+                        Characters
+                    </span>
+
+                    <strong id="articleLength">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- MODEL RESULTS -->
+
+        <div class="models-card">
+
+            <div class="card-title">
+
+                <h3>
+                    Individual Model Predictions
+                </h3>
+
+                <span>
+                    4 ML Models
+                </span>
+
+            </div>
+
+
+            <div id="modelResults">
+
+                <!-- JavaScript adds results here -->
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ==================================================
+         HISTORY
+    ================================================== -->
+
+    <section class="history-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label">
+                    RECENT ANALYSIS
+                </span>
+
+                <h2>
+                    Analysis History
+                </h2>
+
+            </div>
+
+
+            <button id="clearHistoryBtn"
+                    class="small-button">
+
+                Clear History
+
+            </button>
+
+        </div>
+
+
+        <div id="historyList"
+             class="history-list">
+
+            <div class="empty-history">
+
+                📊
+
+                <p>
+                    No analysis history yet.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         HOW IT WORKS
+    ================================================== -->
+
+    <section id="how-it-works"
+             class="info-section">
+
+        <div class="section-heading centered">
+
+            <span class="section-label">
+                HOW IT WORKS
+            </span>
+
+            <h2>
+                From News Text to AI Prediction
+            </h2>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div class="step-icon">
+                    📝
+                </div>
+
+                <h3>
+                    Enter News
+                </h3>
+
+                <p>
+                    Enter or paste a news article
+                    into the analyzer.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div class="step-icon">
+                    🧹
+                </div>
+
+                <h3>
+                    Process Text
+                </h3>
+
+                <p>
+                    The news text is converted into
+                    numerical features using TF-IDF.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div class="step-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    AI Analysis
+                </h3>
+
+                <p>
+                    Four Machine Learning models
+                    independently analyze the article.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    04
+                </div>
+
+                <div class="step-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Final Result
+                </h3>
+
+                <p>
+                    The system uses majority voting
+                    to generate the final prediction.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         TECHNOLOGIES
+    ================================================== -->
+
+    <section id="technologies"
+             class="info-section">
+
+
+        <div class="section-heading centered">
+
+            <span class="section-label">
+                TECHNOLOGY STACK
+            </span>
+
+            <h2>
+                Built With Modern Technologies
+            </h2>
+
+        </div>
+
+
+        <div class="tech-grid">
+
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    🐍
+                </div>
+
+                <h3>
+                    Python
+                </h3>
+
+                <p>
+                    Core programming language
+                    used for the project.
+                </p>
+
+            </div>
+
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    Machine Learning
+                </h3>
+
+                <p>
+                    Multiple classification models
+                    analyze news content.
+                </p>
+
+            </div>
+
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    🔢
+                </div>
+
+                <h3>
+                    TF-IDF
+                </h3>
+
+                <p>
+                    Converts text into numerical
+                    features for ML models.
+                </p>
+
+            </div>
+
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Scikit-learn
+                </h3>
+
+                <p>
+                    Used for Machine Learning
+                    model development.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         ABOUT
+    ================================================== -->
+
+    <section id="about"
+             class="about-section">
+
+        <div>
+
+            <span class="section-label">
+                ABOUT THE PROJECT
+            </span>
+
+            <h2>
+                AI-Powered Fake News Detection
+            </h2>
+
+            <p>
+
+                This project was developed as part of an
+                Artificial Intelligence and Machine Learning
+                internship. It uses Natural Language Processing
+                and Machine Learning techniques to classify
+                news articles as Fake or Real.
+
+            </p>
+
+        </div>
+
+        <div class="about-badge">
+
+            <strong>
+                44,898+
+            </strong>
+
+            <span>
+                News Articles Used
+            </span>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    <div>
+
+        <h3>
+            🛡️ TruthGuard AI
+        </h3>
+
+        <p>
+            AI-Powered Fake News Detection System
+        </p>
+
+    </div>
+
+
+    <p>
+        © 2026 AI & ML Project
+    </p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
